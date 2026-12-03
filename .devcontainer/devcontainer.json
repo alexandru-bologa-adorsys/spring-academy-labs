@@ -1,0 +1,20 @@
+{
+  "name": "Spring Advanced Academy labs",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": "true",
+      "installGradle": "false"
+    }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack", "vmware.vscode-spring-boot"],
+      "settings": { "java.configuration.updateBuildConfiguration": "automatic" }
+    },
+    "codespaces": { "openFiles": ["README.md"] }
+  },
+  "postCreateCommand": "mvn -B -q -DskipTests test-compile"
+}
