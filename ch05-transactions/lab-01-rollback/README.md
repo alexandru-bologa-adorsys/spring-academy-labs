@@ -1,4 +1,4 @@
-# Lab 1: Rollback rules and self-invocation
+# Chapter 5, Lab 1: Rollback rules and self-invocation
 
 **Time:** about 25 minutes. **Run:** `mvn -pl ch05-transactions/lab-01-rollback test`
 

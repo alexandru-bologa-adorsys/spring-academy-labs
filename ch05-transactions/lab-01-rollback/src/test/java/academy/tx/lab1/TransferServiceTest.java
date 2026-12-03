@@ -37,7 +37,7 @@ class TransferServiceTest {
     }
 
     @Test
-    @DisplayName("TODO 1: the caller is still told about the failure")
+    @DisplayName("the caller is still told about the failure (guard: passes now, must keep passing)")
     void failureIsReported() {
         assertThatThrownBy(() -> transfers.transfer(bob, alice, 500_00))
                 .isInstanceOf(InsufficientFundsException.class);

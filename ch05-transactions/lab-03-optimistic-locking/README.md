@@ -1,4 +1,4 @@
-# Lab 3: Optimistic locking and retries
+# Chapter 5, Lab 3: Optimistic locking and retries
 
 **Time:** about 30 minutes. **Run:** `mvn -pl ch05-transactions/lab-03-optimistic-locking test`
 

@@ -24,7 +24,7 @@ class PricingConfigTest {
     }
 
     @Test
-    @DisplayName("TODO 2: PricingConfig stays in lite mode (proxyBeanMethods = false)")
+    @DisplayName("PricingConfig stays in lite mode, proxyBeanMethods = false (guard: passes now, must keep passing)")
     void staysLite() {
         Configuration config = AnnotationUtils.findAnnotation(PricingConfig.class, Configuration.class);
         assertThat(config.proxyBeanMethods()).isFalse();

@@ -1,0 +1,12 @@
+payments:
+  api-key: test-key-123
+  base-url: https://pay.example.com/v2
+  timeout: 1500ms
+  currencies:
+    - EUR
+    - RON
+  retry:
+    max-attempts: 5
+
+logging.level.root: WARN
+spring.main.banner-mode: off

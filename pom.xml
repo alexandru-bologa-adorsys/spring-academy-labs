@@ -28,6 +28,27 @@
         <module>ch05-transactions/lab-01-rollback</module>
         <module>ch05-transactions/lab-02-propagation-events</module>
         <module>ch05-transactions/lab-03-optimistic-locking</module>
+        <module>ch02-spring-boot/lab-01-auto-configuration</module>
+        <module>ch02-spring-boot/lab-02-typed-properties</module>
+        <module>ch02-spring-boot/lab-03-json-mapping</module>
+        <module>ch03-aop/lab-01-timing-aspect</module>
+        <module>ch03-aop/lab-02-retry-aspect-ordering</module>
+        <module>ch03-aop/lab-03-proxy-limits</module>
+        <module>ch04-data-access/lab-01-n-plus-one</module>
+        <module>ch04-data-access/lab-02-entity-lifecycle</module>
+        <module>ch04-data-access/lab-03-repository-queries</module>
+        <module>ch06-web/lab-01-errors-validation</module>
+        <module>ch06-web/lab-02-filters-interceptors</module>
+        <module>ch06-web/lab-03-rest-client</module>
+        <module>ch07-security/lab-01-url-rules</module>
+        <module>ch07-security/lab-02-method-security</module>
+        <module>ch07-security/lab-03-jwt-resource-server</module>
+        <module>ch08-actuator/lab-01-endpoints-probes</module>
+        <module>ch08-actuator/lab-02-custom-metrics</module>
+        <module>ch08-actuator/lab-03-observations</module>
+        <module>ch09-testing/lab-01-test-slices</module>
+        <module>ch09-testing/lab-02-context-caching</module>
+        <module>ch09-testing/lab-03-time-tx-async</module>
     </modules>
 
     <dependencies>

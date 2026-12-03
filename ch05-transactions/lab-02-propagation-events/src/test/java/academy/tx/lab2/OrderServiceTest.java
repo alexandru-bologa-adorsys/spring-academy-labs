@@ -61,7 +61,7 @@ class OrderServiceTest {
     }
 
     @Test
-    @DisplayName("TODO 3: the confirmation is audited too")
+    @DisplayName("the confirmation is audited too (guard: passes now, must keep passing)")
     void confirmationIsAudited() {
         PurchaseOrder order = orderService.placeOrder("alice", 42_00);
 

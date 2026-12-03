@@ -1,4 +1,4 @@
-# Lab 2: Propagation and transactional events
+# Chapter 5, Lab 2: Propagation and transactional events
 
 **Time:** about 30 minutes. **Run:** `mvn -pl ch05-transactions/lab-02-propagation-events test`
 

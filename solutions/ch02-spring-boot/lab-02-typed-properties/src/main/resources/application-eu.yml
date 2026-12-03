@@ -1,0 +1,6 @@
+# Solution (TODO 3): loaded on top of application.yml when the "eu" profile is active.
+# Lists replace the whole list; they are not merged with the one in application.yml.
+payments:
+  base-url: https://eu.pay.example.com/v2
+  currencies:
+    - EUR
