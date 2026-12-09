@@ -1,19 +1,20 @@
 <title>Spring Advanced Academy</title>
+<meta name="claude:search" content="An online course site for advanced Spring and Spring Boot, with nine chapters. Each chapter has short theory with links to the reference docs, self-scoring quizzes in two variants, and hands-on labs that open in GitHub Codespaces. It has a calm documentation-style look with a chapter sidebar on the left. Similar to a training workshop handbook or e-learning module.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning, for engineers
-   IDEA a metro map: the course is one line, each chapter a station, each concept a stop on the route
-   PICTURE course map line on home; on the chapter, a live route of a @Transactional call through the proxy
-   COLOUR white / night #0e1116, line blue #0a5cff, red #e6261f rollback & bugs, green #00a05a commit, amber #ffb400 warnings
-   TYPE Figtree 800 + Figtree, JetBrains Mono for code
-   LAYOUT laptop: title row, picture full width, content in 1fr + side TOC; phone: stacked, line turns vertical */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#5b6470,#9aa4b2);--line:light-dark(#0a5cff,#4d8bff);--red:light-dark(#e6261f,#ff5a52);--green:light-dark(#00a05a,#2fcf86);--amber:light-dark(#b37a00,#ffb400);--amberbg:light-dark(#fff4d6,#2d2510);--panel:light-dark(#f3f6fb,#161b23);--rule:light-dark(#dde3ec,#262d38);--code:light-dark(#f6f8fb,#11161d);--blueSoft:light-dark(#e8f0ff,#14213d)}
+/* VOICE calm, modern docs site for engineers; quiet type, soft colour, nothing shouts
+   IDEA a handbook with a table of contents always at hand: the course is a list of chapters on the left
+   PICTURE thin course line on home; on the chapter, the live route of a call through the proxy, drawn lightly
+   COLOUR near-white / night #111318, soft indigo #4f63d2, muted red, green, amber for outcomes only
+   TYPE Inter 600 titles, Inter 400 body, JetBrains Mono for code
+   LAYOUT laptop: sticky chapter sidebar + content column; under 900px the sidebar becomes a drawer behind a Chapters button */
+:root{color-scheme:light dark;--bg:light-dark(#fcfcfd,#111318);--surface:light-dark(#ffffff,#171a21);--ink:light-dark(#1f2430,#e4e7ee);--mute:light-dark(#667085,#98a1b3);--line:light-dark(#4f63d2,#8b9cf4);--red:light-dark(#cf4b45,#f07b74);--green:light-dark(#1d8a5f,#56c596);--amber:light-dark(#b37a00,#ffb400);--amberbg:light-dark(#fff4d6,#2d2510);--panel:light-dark(#f5f6f9,#181b22);--rule:light-dark(#e6e8ee,#272b34);--code:light-dark(#f6f7f9,#14171d);--blueSoft:light-dark(#eef0fb,#1b2036)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
 a{color:var(--line)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 header.top{border-bottom:1px solid var(--rule);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
@@ -148,6 +149,13 @@ td code{white-space:nowrap}
 .deeper ul{margin:0;padding-left:18px}
 .deeper li{margin:2px 0}
 .scope{margin:0 0 22px;padding:12px 16px;border-radius:12px;background:var(--blueSoft);max-width:820px}
+.variants{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.variants a{flex:1 1 240px;max-width:440px;text-decoration:none;color:var(--ink);border:2px solid var(--rule);border-radius:14px;padding:10px 16px;display:flex;flex-direction:column;gap:2px}
+.variants a:hover{border-color:var(--line)}
+.variants a[aria-current=page]{border-color:var(--line);background:var(--blueSoft)}
+.variants b{font-size:16px}
+.opt.sel{border-color:var(--line);background:var(--blueSoft)}
+.qtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--rule);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .chips button[aria-pressed=true]{border-color:var(--line);background:var(--line);color:#fff}
@@ -190,18 +198,117 @@ footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding
 .tabs{margin-left:0;width:100%}
 .crumbs{display:none}
 }
+
+/* ---- calm theme overrides ---- */
+h1{font-size:clamp(26px,3vw,34px);line-height:1.2;letter-spacing:-.015em;font-weight:600}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em}
+h3{font-weight:600}
+.lede{font-size:17px;line-height:1.6}
+.brand{font-weight:600;font-size:16px}
+.brand i{width:18px;height:18px;border-width:2px;border-radius:6px;background:var(--blueSoft)}
+.tabs a{font-weight:500;font-size:14px;padding:6px 12px;border-radius:8px;color:var(--mute)}
+.tabs a[aria-current=page]{background:var(--blueSoft);color:var(--line)}
+.btn{border-radius:10px;font-weight:500;min-height:42px;padding:9px 16px}
+.btn.ghost{box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink);background:var(--surface)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--surface);border-color:var(--rule);border-radius:12px;box-shadow:0 1px 2px rgb(16 24 40/.04)}
+.card.live{border-color:var(--rule);background:var(--surface)}
+.card h3{font-size:17px}
+/* course line on home */
+.mapline::before{height:2px;top:15px;background:var(--rule)}
+.dot{width:32px;height:32px;border-width:2px;font-weight:600;font-size:13px;border-color:var(--rule)}
+.stop.live .dot{background:var(--surface);color:var(--line);border-color:var(--line);box-shadow:none}
+.stop:hover .dot{transform:none;background:var(--blueSoft)}
+.stop b{font-weight:500;font-size:14px;margin-top:8px}
+.stop small,.stop.live small{font-weight:400;color:var(--mute);font-size:12.5px}
+.howto div{border-top:1px solid var(--rule);padding-top:12px}
+.howto b{font-weight:600}
+/* chapter head */
+.badge{width:48px;height:48px;border:0;border-radius:12px;background:var(--blueSoft);color:var(--line);font-weight:600;font-size:20px}
+.meta strong{font-size:18px;font-weight:600}
+/* route explorer and lifecycle */
+.route{background:var(--panel);border-radius:14px}
+.route h2{font-size:19px}
+.scen button,.chips button{border-width:1px;font-weight:500;min-height:38px;border-radius:8px;background:var(--surface)}
+.scen button[aria-pressed=true]{border-color:var(--line);background:var(--blueSoft)}
+.chips button[aria-pressed=true]{border-color:var(--line);background:var(--blueSoft);color:var(--line)}
+.track::before,.track .fill{height:2px;top:20px}
+.st .dot{width:42px;height:42px;font-size:13px}
+.st b{font-weight:500}
+.bypass{border-width:2px}
+.note{border-left-width:3px;background:var(--surface)}
+/* theory */
+.layout{grid-template-columns:minmax(0,1fr)}
+.toc{display:none}
+.prose section{border-top-color:var(--rule)}
+th{font-weight:600;border-bottom:1px solid var(--mute)}
+.scope{background:var(--panel)}
+/* quiz */
+.q{background:var(--surface);border-radius:12px;box-shadow:0 1px 2px rgb(16 24 40/.04)}
+.q .kind{font-weight:500;color:var(--mute)}
+.q h3{font-size:17px;font-weight:600;line-height:1.45}
+.opt{border-width:1px;border-radius:8px;background:var(--surface)}
+.opt.ok,.opt.bad,.opt.sel{border-width:1px;box-shadow:inset 0 0 0 1px currentColor}
+.opt.ok{box-shadow:inset 0 0 0 1px var(--green)}
+.opt.bad{box-shadow:inset 0 0 0 1px var(--red)}
+.opt.sel{box-shadow:inset 0 0 0 1px var(--line)}
+.score i{width:14px;height:6px;border-radius:3px}
+.variants a{border-width:1px;border-radius:10px;background:var(--surface)}
+.variants b{font-weight:600;font-size:15px}
+.order li{border-width:1px}
+/* labs */
+.lab{background:var(--surface);border-radius:14px}
+.lab h3{font-size:19px;font-weight:600}
+.lab .num{font-weight:600}
+.tags span{font-weight:500}
+/* shell with chapter sidebar */
+.topbar{padding-block:10px}
+.menu{display:none;min-height:38px;padding:6px 12px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.side{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow-y:auto;border-right:1px solid var(--rule);padding:20px 12px 32px;font-size:14px;background:var(--bg)}
+.side .lbl{display:block;font-size:12px;color:var(--mute);padding:0 10px;margin:4px 0 8px}
+.side a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;line-height:1.35}
+.side a:hover{background:var(--panel)}
+.side a .n{flex:none;width:18px;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.side a[aria-current=page],.side a.on{background:var(--blueSoft);color:var(--line);font-weight:500}
+.side a.on .n{color:var(--line)}
+.side .sub{margin:2px 0 8px 28px;border-left:1px solid var(--rule);padding-left:6px}
+.side .sub a{padding:5px 10px;color:var(--mute);font-size:13.5px}
+.side .sub a[aria-current=page]{background:none;color:var(--line);font-weight:500}
+.side .secs{margin:0 0 4px 8px}
+.side .secs a{font-size:13px;padding:3px 10px;color:var(--mute)}
+.side .secs a:hover{color:var(--ink)}
+.side hr{border:0;border-top:1px solid var(--rule);margin:10px 6px}
+.content{min-width:0}
+.content .wrap{max-width:1040px;padding-left:clamp(16px,4vw,48px);padding-right:clamp(16px,4vw,48px)}
+header.top .wrap{max-width:none;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.scrim{display:none}
+@media(max-width:1100px){.mapline{grid-template-columns:minmax(0,1fr);gap:10px}.mapline::before{left:15px;right:auto;top:16px;bottom:16px;width:2px;height:auto}.stop{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;text-align:left;align-items:center}.stop b{margin-top:0}}
+@media(max-width:900px){
+.shell{grid-template-columns:minmax(0,1fr)}
+.menu{display:inline-flex;align-items:center}
+.side{position:fixed;z-index:20;left:0;top:0;height:100vh;width:min(300px,85vw);transform:translateX(-105%);transition:transform .2s ease;box-shadow:0 10px 30px rgb(0 0 0/.18);padding-top:max(20px,env(safe-area-inset-top,0px))}
+body.nav-open .side{transform:none}
+body.nav-open .scrim{display:block;position:fixed;inset:0;z-index:19;background:rgb(0 0 0/.3)}
+}
+@media(max-width:480px){.mtxt{display:none}.topbar{gap:10px}}
+@media(max-width:760px){.track::before,.track .fill{width:2px!important;left:20px;top:20px}.st{grid-template-columns:42px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <header class="top"><div class="wrap topbar">
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="side" aria-label="Chapters">☰<span class="mtxt">&nbsp;Chapters</span></button>
   <a class="brand" href="#course"><i></i>Spring Advanced Academy</a>
   <span class="crumbs" id="crumbs"></span>
   <nav class="tabs" id="tabs"></nav>
 </div></header>
 
+<div class="shell"><aside class="side" id="side" aria-label="Chapters"></aside><div class="scrim" id="scrim"></div><div class="content">
 <main id="app"></main>
 
 <footer><div class="wrap">Preview for review. Spring Boot 3.5, Java 21. All 9 chapters have theory, a quiz and three labs. The "Open lab" buttons open the labs from <a href="https://github.com/alexandru-bologa-adorsys/spring-academy-labs">alexandru-bologa-adorsys/spring-academy-labs</a> in GitHub Codespaces.</div></footer>
+</div></div>
 
 <script>
 {
@@ -263,12 +370,12 @@ function playRoute(key){
   sts.forEach((el,i) => { el.classList.remove('lit','skip','ok','bad','warn'); if(!sc.lit.includes(i)) el.classList.add('skip'); });
   const end = sts[4]; end.querySelector('b').textContent = 'End'; end.querySelector('.dot').textContent = ''; end.querySelector('.sub').textContent = '';
   document.getElementById('bypass').classList.toggle('on', key === 'self');
-  fill.style.width = vertical ? '10px' : '0'; fill.style.height = vertical ? '0' : '10px';
+  fill.style.width = vertical ? '2px' : '0'; fill.style.height = vertical ? '0' : '2px';
   const note = document.getElementById('rnote'); note.className = 'note'; note.textContent = 'Tracing the call…';
   sc.lit.forEach((idx, step) => routeTimer.push(setTimeout(() => {
     sts[idx].classList.add('lit');
     const pct = idx / 4 * 80;
-    if(vertical) fill.style.height = `calc(${idx/4*100}% - ${idx/4*48}px)`; else fill.style.width = pct + '%';
+    if(vertical) fill.style.height = `calc(${idx/4*100}% - ${idx/4*40}px)`; else fill.style.width = pct + '%';
     if(idx === 4){
       end.classList.add(sc.end[1]); end.querySelector('b').textContent = sc.end[0];
       end.querySelector('.dot').textContent = sc.end[2] === 'commit' ? '✓' : sc.end[2] === 'undo' ? '↺' : sc.end[2];
@@ -474,7 +581,7 @@ function playFlow(i){
   const sts = [...root.querySelectorAll('.st')], fill = document.getElementById('fill'), n = steps.length, vertical = matchMedia('(max-width:760px)').matches;
   sts.forEach((el,k) => { el.classList.toggle('lit', k <= i); el.setAttribute('aria-pressed', k === i); });
   const span = (n-1)/n*100;
-  if(vertical) fill.style.height = `calc(${i/(n-1)*100}% - ${i/(n-1)*48}px)`; else fill.style.width = (i/(n-1)*span) + '%';
+  if(vertical) fill.style.height = `calc(${i/(n-1)*100}% - ${i/(n-1)*40}px)`; else fill.style.width = (i/(n-1)*span) + '%';
   const note = document.getElementById('rnote'); note.className = 'note' + (warn.includes(i) ? ' warn' : ''); note.textContent = steps[i][2];
 }
 
@@ -497,14 +604,37 @@ const IOC_THEORY = [
  <p>You always use an <code>ApplicationContext</code>. Inside it sits a <code>DefaultListableBeanFactory</code> that does the actual work; you meet it when you write a <code>BeanFactoryPostProcessor</code>. With a bare <code>BeanFactory</code>, <code>@Autowired</code>, <code>@PostConstruct</code> and every proxy would silently do nothing, because the post-processors that implement them are never registered.</p>`,
  [['BeanFactory or ApplicationContext? (feature matrix)', FW+'beans/beanfactory.html#context-introduction-ctx-vs-beanfactory'],['Additional capabilities of the ApplicationContext', FW+'beans/context-introduction.html']]],
  ['config','@Configuration: full mode vs lite mode',`
- <div class="scroll"><table><thead><tr><th></th><th>Full: <code>@Configuration</code></th><th>Lite: <code>proxyBeanMethods = false</code></th></tr></thead><tbody>
- <tr><td>Class at runtime</td><td>CGLIB subclass, named like <code>AppConfig$$SpringCGLIB$$0</code></td><td>Your class as is</td></tr>
- <tr><td><code>a()</code> calling <code>b()</code></td><td>Returns the <code>b</code> singleton</td><td>Plain Java call: a new object</td></tr>
+ <h3>The problem: a <code>@Bean</code> method is just a Java method</h3>
+ <p>Suppose a service <code>A</code> needs a <code>B</code>, and you wire both in a configuration class. The natural thing to write is: build <code>B</code> in one <code>@Bean</code> method, and in the other <code>@Bean</code> method call it.</p>
+ ${pre(`@Configuration
+public class AppConfig {
+    @Bean B b() { return new B(); }
+    @Bean A a() { return new A(b()); }   // a() calls b() directly
+}`)}
+ <p>Read it as plain Java. The container calls <code>b()</code> once to create the <code>b</code> bean. Later it calls <code>a()</code>, and <code>a()</code> calls <code>b()</code> <em>again</em>. A normal method call runs the body again, so <code>new B()</code> would run a second time: <code>A</code> would hold its own private <code>B</code>, not the singleton everyone else gets. If <code>B</code> is a connection pool or a cache, you now have two of them.</p>
+ <h3>Full mode: Spring intercepts the call</h3>
+ <p>With a plain <code>@Configuration</code> this does <em>not</em> happen, because Spring never uses your class as is. At startup it generates a CGLIB <strong>subclass</strong> (named like <code>AppConfig$$SpringCGLIB$$0</code>) that overrides every <code>@Bean</code> method, and registers that subclass as the configuration bean. When <code>a()</code> calls <code>b()</code>, the call lands in the override, which first asks the container "is there already a <code>b</code> bean?" and returns it. Only the first call, made by the container itself, runs your method body. So <code>A</code> gets the singleton <code>B</code>. This is <em>full mode</em>, and it is why the class and its <code>@Bean</code> methods must not be <code>final</code> or <code>private</code>.</p>
+ <h3>Lite mode: no subclass, so the call is plain Java again</h3>
+ <p>Without the subclass, the example above really does create two <code>B</code> objects: one bean managed by the container, and one extra object that only <code>A</code> sees, with no lifecycle callbacks and no proxies (no <code>@Transactional</code>, no <code>@Async</code>). There is no error and no warning. You get lite mode when:</p>
+ <ul><li>the class is <code>@Configuration(proxyBeanMethods = false)</code>;</li><li><code>@Bean</code> methods sit in a <code>@Component</code>, <code>@Service</code> or any class that isn't <code>@Configuration</code>.</li></ul>
+ <h3>The safe style: ask for dependencies as parameters</h3>
+ <p>Declare what a <code>@Bean</code> method needs as a <strong>method parameter</strong>. The container resolves the parameter like any injection point and passes the singleton in, so nothing depends on interception:</p>
+ ${pre(`@Configuration(proxyBeanMethods = false)
+public class AppConfig {
+    @Bean B b() { return new B(); }
+    @Bean A a(B b) { return new A(b); }  // the container passes the b bean
+}`)}
+ <p>This works the same in full and lite mode, so it is the style to use everywhere. Lab 1, TODO 2 has you fix exactly this bug.</p>
+ <div class="scroll"><table><thead><tr><th></th><th>Full: <code>@Configuration</code></th><th>Lite: <code>proxyBeanMethods = false</code>, or <code>@Bean</code> in a <code>@Component</code></th></tr></thead><tbody>
+ <tr><td>Class at runtime</td><td>CGLIB subclass, <code>AppConfig$$SpringCGLIB$$0</code></td><td>Your class as is</td></tr>
+ <tr><td><code>a()</code> calling <code>b()</code></td><td>Returns the existing <code>b</code> singleton</td><td>Runs <code>b()</code> again: a new, unmanaged object</td></tr>
  <tr><td>Express dependencies via</td><td>Method calls or parameters</td><td>Method parameters only</td></tr>
  </tbody></table></div>
- <p>All of Boot's auto-configuration uses lite mode: no subclass to generate, faster startup, friendlier to native images. Do the same and take dependencies as <code>@Bean</code> method parameters (Lab 1, TODO 2). <code>@Bean</code> methods inside a plain <code>@Component</code> are lite too.</p>
+ <h3>Why lite mode exists</h3>
+ <p>The subclass costs something: it has to be generated for every configuration class at startup (or ahead of time for a GraalVM native image), and every <code>@Bean</code> call goes through an extra container lookup. If your methods never call each other, you pay for nothing. So all of Spring Boot's auto-configuration classes use lite mode (<code>@AutoConfiguration</code> sets <code>proxyBeanMethods = false</code>) and take dependencies as parameters. Do the same in your own code; it is also a clear signal that the class has no hidden call-time magic.</p>
+ <h3>Pulling in more configuration: <code>@Import</code></h3>
  <p><code>@Import</code> pulls in more configuration: plain classes, an <code>ImportSelector</code> that picks classes in code, or an <code>ImportBeanDefinitionRegistrar</code> that registers definitions directly (that's how <code>@EnableJpaRepositories</code> creates repository beans). Boot's auto-configuration is an <code>ImportSelector</code> that reads <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code>; since Boot 3.0 that file replaces <code>spring.factories</code> for this purpose. <code>@ImportResource</code> mixes in legacy XML.</p>`,
- [['Basic concepts: @Bean and @Configuration (full vs lite)', FW+'beans/java/basic-concepts.html'],['Injecting inter-bean dependencies', FW+'beans/java/configuration-annotation.html#beans-java-injecting-dependencies'],['Composing configuration with @Import', FW+'beans/java/composing-configuration-classes.html#beans-java-using-import'],['Boot: locating auto-configuration candidates', BT+'features/developing-auto-configuration.html#features.developing-auto-configuration.locating-auto-configuration-candidates']]],
+ [['Basic concepts: @Bean and @Configuration (full vs lite)', FW+'beans/java/basic-concepts.html'],['Injecting inter-bean dependencies', FW+'beans/java/configuration-annotation.html#beans-java-injecting-dependencies'],['Further information about how Java-based configuration works internally', FW+'beans/java/configuration-annotation.html#beans-java-further-information-java-config'],['Composing configuration with @Import', FW+'beans/java/composing-configuration-classes.html#beans-java-using-import'],['Boot: locating auto-configuration candidates', BT+'features/developing-auto-configuration.html#features.developing-auto-configuration.locating-auto-configuration-candidates']]],
  ['scanning','Stereotypes and meta-annotations',`
  <p><code>@Service</code>, <code>@Repository</code> and <code>@Controller</code> are all <code>@Component</code> underneath; they are meta-annotated with it. Only <code>@Repository</code> adds real behaviour: persistence exceptions are translated into Spring's <code>DataAccessException</code> hierarchy. Spring reads annotations on annotations, so you can compose your own:</p>
  ${pre(`@Target(ElementType.TYPE)
@@ -529,7 +659,8 @@ public @interface UseCase {
  <tr><td>Optional</td><td><code>required = false</code></td><td><code>Optional</code> / <code>Provider</code></td><td>No</td></tr>
  <tr><td>Name a bean</td><td><code>@Qualifier</code></td><td><code>@Named</code></td><td><code>name = "…"</code></td></tr>
  <tr><td>Constructors</td><td class="y">yes</td><td class="y">yes</td><td class="n">no</td></tr>
- </tbody></table></div>`,
+ </tbody></table></div>
+ <p><strong>Why is <code>@Resource</code> different?</strong> It isn't a Spring annotation. It comes from Java EE (JSR-250, now <code>jakarta.annotation</code>), where it was made for looking up a resource by its JNDI <em>name</em>, such as <code>jdbc/OrdersDB</code>. Spring keeps that meaning: it injects the bean whose name is <code>@Resource(name = "…")</code>, or, if you give no name, the field name or setter property name. Only when no bean has that name does it fall back to matching by type. So with <code>@Resource Notifier email;</code> you get the <code>email</code> bean even though <code>sms</code> is <code>@Primary</code>. <code>@Autowired</code> and <code>@Inject</code> were designed for type-based injection, so for them the name is only the last tie-breaker.</p>`,
  [['Using @Autowired (collections, Map, ordering)', FW+'beans/annotation-config/autowired.html'],['@Primary and @Fallback', FW+'beans/annotation-config/autowired-primary.html'],['Qualifiers, and matching by parameter name', FW+'beans/annotation-config/autowired-qualifiers.html'],['Injection with @Resource', FW+'beans/annotation-config/resource.html'],['JSR-330 standard annotations', FW+'beans/standard-annotations.html']]],
  ['constructor','Prefer constructor injection',`
  <ul><li>Dependencies are <code>final</code>, visible in one place, and the object is never half-built.</li>
@@ -552,8 +683,50 @@ public @interface UseCase {
  <p>The container creates prototypes and then forgets them: <code>@PreDestroy</code> is never called on them. A prototype <code>@Bean</code> method can take an <code>InjectionPoint</code> parameter to customise each instance, for example a logger per class.</p>`,
  [['Singleton beans with prototype dependencies', FW+'beans/factory-scopes.html#beans-factory-scopes-sing-prot-interaction'],['Scoped beans as dependencies (scoped proxies)', FW+'beans/factory-scopes.html#beans-factory-scopes-other-injection'],['Lookup method injection (@Lookup)', FW+'beans/dependencies/factory-method-injection.html#beans-factory-lookup-method-injection']]],
  ['lifecycle','The lifecycle, in order',`
- <ol><li>Constructor (constructor injection)</li><li>Field and setter injection, <code>@Value</code></li><li><code>BeanNameAware</code>, <code>BeanFactoryAware</code>, <code>ApplicationContextAware</code></li><li><code>postProcessBeforeInitialization</code>, which is where <code>@PostConstruct</code> runs</li><li><code>InitializingBean.afterPropertiesSet()</code></li><li>Custom <code>initMethod</code></li><li><code>postProcessAfterInitialization</code>: proxies (<code>@Transactional</code>, <code>@Async</code>, aspects) are created here</li></ol>
- <p>On shutdown: <code>@PreDestroy</code>, <code>DisposableBean.destroy()</code>, then <code>destroyMethod</code>. <code>@PostConstruct</code> only knows that <em>this</em> bean is ready, not the whole application. For work that needs all beans ready, such as warming a cache before traffic arrives, use <code>SmartInitializingSingleton</code>, <code>SmartLifecycle</code> (start and stop in phases) or Boot's <code>ApplicationReadyEvent</code>.</p>`,
+ <p>When the container creates a singleton, it does much more than call <code>new</code>. It builds the object, fills in its dependencies, tells it about its surroundings, lets every <code>BeanPostProcessor</code> look at it (and possibly replace it), and finally runs your init code. Knowing this order explains a whole family of bugs: a field that is still <code>null</code>, an <code>@Transactional</code> call that doesn't start a transaction, a proxy that "isn't there yet".</p>
+ <p>Here is one bean that hooks into every step and logs it:</p>
+ ${pre(`@Component
+public class ReportCache implements BeanNameAware, ApplicationContextAware,
+        InitializingBean, DisposableBean {
+
+    @Autowired PriceService prices;          // 2 field injection
+
+    public ReportCache() {
+        log("1 constructor, prices = " + prices);    // null!
+    }
+    @Autowired void setClock(Clock clock) {          // 2 setter injection
+        log("2 setter, prices = " + prices);         // set by now
+    }
+    @Override public void setBeanName(String name) {
+        log("3 my bean name is " + name);            // "reportCache"
+    }
+    @Override public void setApplicationContext(ApplicationContext ctx) {
+        log("4 got the context");
+    }
+    @PostConstruct void postConstruct() { log("5 @PostConstruct"); }
+    @Override public void afterPropertiesSet() { log("6 afterPropertiesSet"); }
+    // 7 a custom init method, if declared: @Bean(initMethod = "...")
+    // 8 postProcessAfterInitialization: a proxy may replace this object
+
+    @PreDestroy void preDestroy() { log("on shutdown: @PreDestroy"); }
+    @Override public void destroy() { log("on shutdown: destroy()"); }
+}`)}
+ <h3>1 and 2: create the object, then inject</h3>
+ <p>The container calls the constructor, passing constructor dependencies. Only <em>after</em> that does it set <code>@Autowired</code> fields, setters and <code>@Value</code> fields (an object's fields can't be set before it exists). That's why a field-injected dependency is <code>null</code> inside the constructor, and one more reason to prefer constructor injection.</p>
+ <h3>3 and 4: the <code>Aware</code> interfaces</h3>
+ <p>Normally a bean doesn't know anything about the container: it just receives its dependencies. An <code>Aware</code> interface is a way for a bean to say "please also tell me about <em>this</em> piece of the infrastructure". Each one has a single setter, which the container calls once, after injection and before any init method:</p>
+ <ul><li><strong><code>BeanNameAware.setBeanName(String)</code></strong>: tells the bean the name it is registered under. A class doesn't know its own bean name: it could be <code>reportCache</code> (the default from the class name), <code>@Component("euReports")</code>, or the name of a <code>@Bean</code> method, and the same class can be registered twice under different names. A bean that needs its name, for example to use it in log lines, metric tags or a thread name, implements this interface.</li>
+ <li><strong><code>BeanClassLoaderAware</code></strong>, <strong><code>BeanFactoryAware</code></strong>: the class loader and the raw <code>BeanFactory</code>. These two, and <code>BeanNameAware</code>, are called by the container itself, directly.</li>
+ <li><strong><code>ApplicationContextAware</code></strong>, plus <code>EnvironmentAware</code>, <code>ResourceLoaderAware</code>, <code>ApplicationEventPublisherAware</code>, <code>MessageSourceAware</code>: called a moment later by an internal <code>BeanPostProcessor</code>, so they arrive at the start of step 5.</li></ul>
+ <p>In application code you rarely need them. Everything except the bean name can simply be injected (<code>ApplicationContext</code>, <code>Environment</code> and <code>ApplicationEventPublisher</code> are injectable like any bean), which keeps the class free of Spring interfaces and easy to unit test. You meet the <code>Aware</code> interfaces mostly in framework and library code, which often runs before normal injection is available.</p>
+ <h3>5 to 7: initialization</h3>
+ <p>Now every <code>BeanPostProcessor</code>'s <code>postProcessBeforeInitialization</code> runs. One of them (<code>CommonAnnotationBeanPostProcessor</code>) is what calls your <code>@PostConstruct</code> method; that annotation isn't magic, it is a post-processor. Then the container calls <code>InitializingBean.afterPropertiesSet()</code> and finally a custom init method declared with <code>@Bean(initMethod = "…")</code>. Use <code>@PostConstruct</code> in your own code; the other two exist for code that must not depend on annotations. Init code is the right place to validate the configuration and fail fast.</p>
+ <h3>8: <code>postProcessAfterInitialization</code>, where proxies appear</h3>
+ <p>Last, every post-processor's <code>postProcessAfterInitialization</code> runs, and its return value is what the container stores and injects. This is where Spring wraps the bean in a proxy for <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code> or your aspects. Consequence: during <code>@PostConstruct</code>, <code>this</code> is the raw object and no proxy exists yet, so calling your own <code>@Transactional</code> method from there runs without a transaction. Work that needs the proxies belongs in one of the "application is ready" hooks below.</p>
+ <h3>Shutdown</h3>
+ <p>When the context closes, singletons are destroyed in reverse dependency order (a bean goes before the beans it depends on): <code>@PreDestroy</code>, then <code>DisposableBean.destroy()</code>, then a custom <code>destroyMethod</code>. For <code>@Bean</code> methods Spring also infers a public <code>close()</code> or <code>shutdown()</code> method. Prototype beans get <em>no</em> destroy callbacks: the container hands them out and forgets them.</p>
+ <h3>One bean is ready vs the application is ready</h3>
+ <p><code>@PostConstruct</code> only knows that <em>this</em> bean is ready, not the whole application. For work that needs all beans ready, such as warming a cache before traffic arrives, use <code>SmartInitializingSingleton</code> (called once all singletons exist), <code>SmartLifecycle</code> (start and stop in phases, also the way to stop things cleanly) or Boot's <code>ApplicationReadyEvent</code>.</p>`,
  [['Lifecycle callbacks and their combined order', FW+'beans/factory-nature.html#beans-factory-lifecycle-combined-effects'],['Startup and shutdown callbacks (SmartLifecycle)', FW+'beans/factory-nature.html#beans-factory-lifecycle-processor'],['Aware interfaces', FW+'beans/factory-nature.html#beans-factory-aware'],['Boot: application events and listeners', BT+'features/spring-application.html#features.spring-application.application-events-and-listeners']]],
  ['factorybean','FactoryBean: a bean that makes a bean',`
  <p>When a bean implements <code>FactoryBean&lt;T&gt;</code>, <code>getBean("name")</code> returns what <code>getObject()</code> produces, and <code>getBean("&amp;name")</code> returns the factory itself. You use them every day without noticing: <code>JpaRepositoryFactoryBean</code> creates your Spring Data repositories, and <code>LocalContainerEntityManagerFactoryBean</code> the JPA <code>EntityManagerFactory</code>. Write one when building an object takes real logic that shouldn't live in a <code>@Bean</code> method, typically in a library.</p>`,
@@ -2179,6 +2352,10 @@ class CheckoutTests {
 }`}
 ];
 
+// Generated by quizb.py from quiz-b/*.md. Edit the .md files, not this file.
+if (CHAP.ioc) CHAP.ioc.quizB = {"intro": "Select the indicated number of answers for each question. For self-scoring, award one point for each complete, correct selection.", "quiz": [{"q": "What defines dependency injection?", "pick": 1, "opts": ["A component locates its own dependencies in a registry.", "A component chooses and constructs its concrete collaborators.", "A container intercepts calls to a component’s methods.", "A component receives its dependencies from an external source."], "a": [3], "why": "DI can use a constructor, setter or field. Constructor injection also works in plain Java."}, {"q": "Which statements describe inversion of control in the Spring container?", "pick": 2, "opts": ["A bean can declare the types of its required dependencies.", "Each bean is responsible for looking up its collaborators.", "The container controls the creation and assembly of managed objects.", "Every object passed to a managed method becomes a bean."], "a": [0, 2], "why": "A bean declares what it needs. Spring uses bean definitions to construct or obtain managed objects and wire them together."}, {"q": "Which statements describe bean registration and wiring?", "pick": 2, "opts": ["A factory method must return a class annotated with @Component.", "A bean definition describes how to obtain a managed object.", "A scanned service can receive the product of a @Bean method.", "A scanned component requires a matching @Bean declaration."], "a": [1, 2], "why": "Scanning and factory methods both contribute bean definitions to the same application context."}, {"q": "Which division of responsibilities describes the core container?", "pick": 1, "opts": ["DefaultListableBeanFactory can hold definitions and create beans, while ApplicationContext coordinates lifecycle, post-processor discovery, events and message lookup.", "ApplicationContext stores only application data, while BeanFactory publishes all application events.", "BeanFactory is the concrete implementation of AnnotationConfigApplicationContext.", "DefaultListableBeanFactory manages factory products exclusively."], "a": [0], "why": "BeanFactory is the basic lookup interface. Application contexts use an underlying factory and provide additional application services."}, {"q": "Why can a component scan discover classes annotated with @Service, @Repository or @Controller?", "pick": 1, "opts": ["Each stereotype is meta-annotated with @Component.", "Each stereotype declares a @Bean method.", "The scanner registers classes based on their package names alone.", "Each stereotype activates a dedicated scan of its package."], "a": [0], "why": "The scanner recognizes both @Component and annotations that carry it."}, {"q": "Which registration choices fit the stated requirements?", "pick": 2, "opts": ["Construct a third-party client in a @Bean method on a configuration class.", "Use @PropertySource to import XML bean definitions.", "Use @ComponentScan on a client factory method to register its return value.", "Bring in an existing Java configuration with @Import and XML wiring with @ImportResource."], "a": [0, 3], "why": "Factory methods give explicit control over construction. The two import annotations reuse existing bean wiring."}, {"q": "Which statements describe the default component scan initiated by @SpringBootApplication?", "pick": 2, "opts": ["It covers subpackages of the annotated class’s package.", "It discovers every class annotated with @Service on the classpath.", "It includes sibling packages of the annotated class’s package.", "It includes the package containing the annotated application class."], "a": [0, 3], "why": "The default scan starts at the application class’s package. A bare @ComponentScan likewise starts at the declaring configuration class’s package."}, {"q": "Which statements describe custom stereotypes and component scan filters?", "pick": 2, "opts": ["A custom annotation meta-annotated with @Component can serve as a stereotype.", "@Documented makes a custom annotation visible at runtime.", "Runtime retention restricts an annotation to type declarations.", "An annotation-based exclude filter can omit otherwise eligible components."], "a": [0, 3], "why": "@Target controls where an annotation applies, runtime retention preserves it at runtime, and @Documented affects Javadoc. Include and exclude filters refine a scan."}, {"q": "Two @Bean methods share a dependency in a configuration with proxyBeanMethods = false. Which statements apply?", "pick": 2, "opts": ["Spring disables transaction proxies for all beans from this configuration.", "Calling the other factory method directly executes its body.", "The container changes both beans to prototype scope.", "Declaring the dependency as a factory-method parameter requests the managed bean."], "a": [1, 3], "why": "The default configuration proxy can intercept calls between bean methods. Disabling it affects that interception. Bean scope and transaction advice are separate concerns."}, {"q": "Which injection choices match the needs described?", "pick": 2, "opts": ["Use a single constructor for a required dependency without adding @Autowired.", "Field injection exposes required collaborators in the constructor signature.", "Use a setter when a usable default can be replaced after construction.", "A service constructed in a unit test must use field injection."], "a": [0, 2], "why": "A constructor makes requirements visible to callers. A setter supports later configuration. Autowired fields hide those dependencies from direct callers."}, {"q": "A constructor needs one bean. Two beans match equally well. What happens when Spring creates the dependent bean?", "pick": 1, "opts": ["Java reports a compile error.", "Spring reports an UnsatisfiedDependencyException caused by a NoUniqueBeanDefinitionException.", "Spring injects both beans as a list.", "Spring injects the first bean registered."], "a": [1], "why": "The dependency type is valid. Resolution fails during bean creation because Spring cannot select a unique candidate."}, {"q": "How do @Qualifier and @Primary interact when resolving a single-valued dependency?", "pick": 1, "opts": ["Spring considers a qualifier only when the parameter name matches a bean name.", "A qualifier narrows the eligible candidates, and a primary candidate can be preferred within that set.", "A primary bean takes precedence even when it lacks the requested qualifier.", "Declaring a qualifier makes all primary beans ineligible."], "a": [1], "why": "Type and qualifier determine eligibility. Primary status can resolve a choice among the remaining candidates."}, {"q": "A singleton receives a prototype through its constructor. Which statements are true?", "pick": 2, "opts": ["Reading the field creates a new prototype.", "Independent application contexts share the same singleton instance.", "Looking up that singleton twice in the same application context returns the same instance.", "The singleton keeps the prototype it received at construction."], "a": [2, 3], "why": "Prototype scope creates a fresh instance per container request. Constructor injection makes one such request when the singleton is assembled."}, {"q": "How can a singleton get a fresh prototype each time it needs one?", "pick": 1, "opts": ["Inject the prototype once and read the field each time.", "Mark the singleton @Lazy.", "Inject an ObjectFactory for the prototype and call getObject() each time.", "Mark the prototype @Primary."], "a": [2], "why": "Each call to getObject() asks the container for a new instance of the prototype."}, {"q": "Which configuration allows an eager singleton to receive a dependency proxy while deferring creation of the target singleton until first use?", "pick": 1, "opts": ["Give the dependency prototype scope and inject it directly.", "Mark only the dependent bean @Lazy and leave the target eager.", "Mark only the target bean @Lazy and inject it directly.", "Mark both the target bean and the injection point @Lazy."], "a": [3], "why": "A lazy bean definition defers eager pre-instantiation. A lazy injection point supplies a proxy so creating the dependent bean does not immediately require the target. Subsequent calls reuse the singleton."}, {"q": "Which sequence describes an ordinary managed singleton’s lifecycle?", "pick": 1, "opts": ["Register definition → adjust definition if needed → create and inject → Aware callbacks → initialization → expose ready bean → shutdown cleanup.", "Register definition → create and inject → expose ready bean → initialization → Aware callbacks → shutdown cleanup.", "Create and inject → register definition → adjust definition → initialization → expose ready bean → shutdown cleanup.", "Register definition → Aware callbacks → create and inject → initialization → expose ready bean → shutdown cleanup."], "a": [0], "why": "Constructor or factory arguments are supplied at creation. Field and setter injection follow construction. A post-processor may wrap the initialized bean before exposure."}, {"q": "Which statements describe callbacks on a managed bean?", "pick": 2, "opts": ["A ResourceLoaderAware bean receives a ResourceLoader after dependency injection and before initialization.", "DisposableBean.destroy() supplies a ResourceLoader during construction.", "@PreDestroy marks a callback that runs before the first business method invocation.", "@PostConstruct marks an initialization callback that runs after dependencies are supplied."], "a": [0, 3], "why": "Spring invokes setResourceLoader(...) on a ResourceLoaderAware bean. For a managed singleton, closing the application context invokes registered destruction hooks such as @PreDestroy or DisposableBean.destroy()."}, {"q": "Which lookup retrieves a FactoryBean instance itself when its registration name is factoryName?", "pick": 1, "opts": ["getBean(\"&factoryName\")", "getBean(\"factoryName&\")", "getBean(\"factory.factoryName\")", "getBean(\"factoryName\")"], "a": [0], "why": "A FactoryBean exposes its product under the registration name. Prefixing that name with an ampersand retrieves the factory itself."}, {"q": "Which ordering mechanisms apply to Spring container extensions and event listeners?", "pick": 2, "opts": ["Automatically discovered post-processors can implement PriorityOrdered or Ordered.", "An active profile assigns post-processor priority.", "@Order alone determines the order of automatically discovered bean post-processors.", "@Order can specify the order of event listener methods."], "a": [0, 3], "why": "Ordering rules depend on the extension point. The container uses the ordering interfaces for these post-processors."}, {"q": "Which statements describe Spring AOP proxies?", "pick": 2, "opts": ["A CGLIB proxy subclasses the target class and can intercept overridable methods without a target interface.", "A JDK dynamic proxy implements a target interface and can intercept calls through it.", "A CGLIB proxy can override a final method if it is public.", "A JDK proxy modifies the target class bytecode."], "a": [0, 1], "why": "The proxy receives an external call, can perform work such as logging and forwards to the target. Class proxying requires a subclassable class and an overridable method."}, {"q": "With proxy-based transactions, what happens when a bean calls its own @Transactional method through this?", "pick": 1, "opts": ["Spring sends the call back through the proxy.", "The call bypasses the proxy and can run in an existing transaction.", "Spring suspends any active transaction.", "Spring always starts a new transaction."], "a": [1], "why": "Self-invocation stays inside the target. Any transaction already active can still surround that work."}, {"q": "Which statements describe property sources and profiles?", "pick": 2, "opts": ["@Profile(\"dev\") registers a bean only when the profile named dev is active.", "@PropertySource adds a source of values that Environment can look up.", "@PropertySource registers each property as a bean.", "@Profile selects a preferred candidate after registering all profile-specific beans."], "a": [0, 1], "why": "The Environment provides access to property values. Profile conditions determine which bean definitions participate."}, {"q": "How do property placeholders and Spring Expression Language differ in @Value?", "pick": 1, "opts": ["Both forms treat their contents as literal property keys.", "Only SpEL can supply a value when a property key is absent.", "A placeholder selects the profile used for expression evaluation.", "A placeholder resolves a property key with an optional default, while SpEL evaluates an expression."], "a": [3], "why": "The placeholder form is `${key:default}`. The expression form is `#{expression}` and can evaluate arithmetic."}, {"q": "Which statements describe Spring resource access?", "pick": 2, "opts": ["Classpath resources always have separate filesystem paths.", "ResourceLoader can resolve classpath:, file: and HTTPS locations to Resource objects.", "A resource packaged inside a JAR can be read through its input stream.", "ResourceLoader requires the resource to be registered as a bean."], "a": [1, 2], "why": "Location prefixes identify packaged, external filesystem or remote content. A stream also works for an entry inside an archive."}, {"q": "Which statements describe application events?", "pick": 2, "opts": ["Ordinary listeners run asynchronously by default.", "ApplicationEventPublisher can publish a plain record or an ApplicationEvent subclass.", "The publisher must inject each listener individually.", "Independent @EventListener methods can subscribe by declaring the event type as a parameter."], "a": [1, 3], "why": "The application context delivers the event to interested listeners. By default they execute synchronously in the publisher’s thread, so a slow listener delays the publishing call."}, {"q": "Which inputs does MessageSource use to look up and format a localized message?", "pick": 1, "opts": ["A message code, optional formatting arguments and a locale.", "An event type, listener priority and a resource URL.", "A property name, conversion service and active profile.", "A bean name, resource stream and application context ID."], "a": [0], "why": "The code identifies the message, the locale selects the wording, and arguments fill placeholders in that wording."}, {"q": "Which responsibility belongs to WebDataBinder during MVC model binding?", "pick": 1, "opts": ["Choosing the locale for translated messages.", "Matching submitted parameter names to properties or constructor arguments of the target object.", "Interpreting @ModelAttribute as a validation constraint.", "Selecting a view based on the number of binding errors."], "a": [1], "why": "Binding associates request values with the target. @ModelAttribute makes model binding explicit and can be omitted for an implicitly resolved complex model attribute."}, {"q": "Which conditions indicate a conversion failure during model binding?", "pick": 2, "opts": ["A value parses successfully but falls outside a permitted range.", "A missing value leaves a property null and violates @NotNull.", "Submitted text cannot be parsed into the declared numeric type.", "Submitted date text does not match the format specified by @DateTimeFormat."], "a": [2, 3], "why": "Conversion turns text into a target type using the applicable format. Constraint validation evaluates the resulting values."}, {"q": "How does an MVC controller validate a model attribute and check for errors?", "pick": 2, "opts": ["Use @Valid to check the attribute’s constraints.", "Place BindingResult immediately after the attribute parameter to inspect its errors.", "Use BindingResult only for validation errors.", "Treat a missing value as valid for @NotNull."], "a": [0, 1], "why": "BindingResult makes binding, conversion and validation errors available to the handler. The handler can use hasErrors() to decide whether to redisplay a form."}, {"q": "Who is responsible for closing resources held by a prototype bean after use?", "pick": 1, "opts": ["The application context when it shuts down.", "The JVM garbage collector.", "Spring when it creates the next prototype instance.", "The code that requested the bean."], "a": [3], "why": "Spring creates and initializes each prototype bean. Once the caller receives it, the caller is responsible for cleanup."}]};
+if (CHAP.boot) CHAP.boot.quizB = {"intro": "Assume Spring Boot 3.5 and default settings unless a question states otherwise. Select the indicated number of answers. Award one point for each complete, correct selection.", "quiz": [{"q": "Which dependency supplies Spring MVC, Jackson, and an embedded servlet container by default?", "pick": 1, "opts": ["spring-boot-starter-json", "spring-boot-starter-web", "spring-boot-starter-webflux", "spring-boot-starter-tomcat"], "a": [1], "why": "The web starter brings in Spring MVC, JSON support, and embedded Tomcat. The Tomcat starter supplies the container portion."}, {"q": "A Spring MVC method on a `@RestController` returns a Java record. The client requests JSON and Jackson is available. Which component writes the response body?", "pick": 1, "opts": ["A view resolver", "A configuration properties binder", "A Jackson HTTP message converter", "A servlet web server factory"], "a": [2], "why": "Spring MVC delegates writing the return value to an HTTP message converter. The Jackson converter serializes the record to JSON."}, {"q": "Which statements describe `@SpringBootApplication` with its default settings?", "pick": 2, "opts": ["It identifies the primary Boot configuration class.", "It enables scanning in sibling packages of the application package.", "It enables auto-configuration.", "It registers every `@ConfigurationProperties` type on the classpath."], "a": [0, 2], "why": "The annotation combines `@SpringBootConfiguration`, `@EnableAutoConfiguration`, and `@ComponentScan`. The default component scan starts in the application's package."}, {"q": "A library provides a class annotated with `@AutoConfiguration`. Which file in its JAR should list that class so Spring Boot 3.5 discovers it?", "pick": 1, "opts": ["`META-INF/spring.factories`", "`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`", "`META-INF/spring.components`", "`META-INF/spring-configuration-metadata.json`"], "a": [1], "why": "Boot 3.5 reads candidate class names from the imports file. Boot 2.7 also supported the older EnableAutoConfiguration entry in spring.factories."}, {"q": "An auto-configuration declares a `Clock` bean with `@ConditionalOnMissingBean(Clock.class)`. The application declares its own `Clock` bean under a different name. What happens?", "pick": 1, "opts": ["Both beans are registered because their names differ.", "Startup fails because bean overriding is disabled.", "Only the application's Clock bean is registered.", "The library bean is registered as the primary candidate."], "a": [2], "why": "The condition checks the bean type. The application's Clock satisfies that type, so the library skips its factory method."}, {"q": "An application fails to start because a required constructor argument has no matching bean. Which action shows why the expected auto-configuration did not match?", "pick": 1, "opts": ["Start with `--debug` and inspect the conditions evaluation report.", "Enable lazy initialization and inspect the first HTTP response.", "Enable bean definition overriding and inspect the bean names.", "Change the server port and inspect the connector log."], "a": [0], "why": "The conditions evaluation report identifies matching and nonmatching configurations and gives the reason for each outcome."}, {"q": "Auto-configuration B checks for a bean definition supplied by auto-configuration A. What does placing `@AutoConfigureAfter(A.class)` on B accomplish?", "pick": 1, "opts": ["It makes every bean in B depend on every bean in A.", "It lets Boot process A's definitions before evaluating B's bean condition.", "It forces Boot to import A even if A was excluded.", "It delays B until all singleton beans in A have been initialized."], "a": [1], "why": "The annotation orders the processing of auto-configuration definitions. Dependencies between the beans determine their creation order."}, {"q": "Which mechanisms can disable a specific auto-configuration class?", "pick": 2, "opts": ["Set its package as the base for `@ConfigurationPropertiesScan`.", "Set the `exclude` attribute on `@SpringBootApplication`.", "Declare a bean with the same simple name as the configuration class.", "List the fully qualified class name in `spring.autoconfigure.exclude`."], "a": [1, 3], "why": "The annotation and the external property both let an application exclude an auto-configuration candidate."}, {"q": "Which conditions check that `SdkClient` is on the classpath and `Credentials` is registered as a bean?", "pick": 2, "opts": ["`@ConditionalOnBean(Credentials.class)`", "`@ConditionalOnClass(Credentials.class)`", "`@ConditionalOnBean(SdkClient.class)`", "`@ConditionalOnClass(SdkClient.class)`"], "a": [0, 3], "why": "The class condition checks whether the SDK type is available. The bean condition checks whether a matching credentials bean definition has been processed."}, {"q": "A child application context should register a default cache if the child has no cache of its own, even when its parent has one. Which setting belongs on `@ConditionalOnMissingBean(Cache.class)`?", "pick": 1, "opts": ["`search = SearchStrategy.ALL`", "`search = SearchStrategy.CURRENT`", "`search = SearchStrategy.ANCESTORS`", "Use the default search strategy."], "a": [1], "why": "CURRENT limits the lookup to the child. The default search includes ancestor contexts."}, {"q": "A configuration uses `@ConditionalOnProperty(name = \"audit.enabled\", havingValue = \"true\", matchIfMissing = true)`. In which cases does it match?", "pick": 2, "opts": ["The value is `false`.", "The property is absent.", "The value is `true`.", "The value is `enabled`."], "a": [1, 2], "why": "An explicit value must match the expected value. The matchIfMissing setting also enables the configuration when the property is absent."}, {"q": "A library has configuration that requires a servlet web application. Which condition tests that requirement?", "pick": 1, "opts": ["`@ConditionalOnClass(jakarta.servlet.Servlet.class)`", "`@ConditionalOnWebApplication(type = REACTIVE)`", "`@ConditionalOnWebApplication(type = SERVLET)`", "`@ConditionalOnWebApplication(type = ANY)`"], "a": [2], "why": "SERVLET tests the application type. The servlet API can be present on the classpath even when the application is running in a different mode."}, {"q": "Which statements about custom registration conditions are correct?", "pick": 2, "opts": ["A bean referenced in `@ConditionalOnExpression` can be initialized before its configuration properties are bound.", "A custom `Condition` is evaluated each time the resulting bean is injected.", "A SpEL condition is first evaluated after startup runners finish.", "A class implementing `Condition.matches` can be selected with `@Conditional`."], "a": [0, 3], "why": "Spring evaluates registration conditions while processing definitions. Resolving a bean from a SpEL expression at that stage can initialize it early."}, {"q": "A record named `IndexSettings` has `@ConfigurationProperties(\"index\")` and a single canonical constructor. Which approaches can register it for binding?", "pick": 2, "opts": ["Use `@EnableConfigurationProperties(IndexSettings.class)` on a configuration class.", "Add `@ConstructorBinding` to the record's constructor as the only registration step.", "Use `@ConfigurationPropertiesScan` with a base package containing the record.", "Add `@Validated` to the record as the only registration step."], "a": [0, 2], "why": "Explicit registration and properties scanning both work. Boot can bind this record through its canonical constructor. A properties class with several constructors can mark the binding constructor explicitly."}, {"q": "A registered properties record has prefix `index` and a component `Duration refreshInterval`. The file sets `index.refresh-interval=30s`. The application starts with `--index.refresh-interval=2m`. Which value is bound with default command-line processing?", "pick": 1, "opts": ["`Duration.ofSeconds(30)`", "`Duration.ofMillis(2)`", "Binding fails because the Java component name contains no hyphen.", "`Duration.ofMinutes(2)`"], "a": [3], "why": "Relaxed binding maps refresh-interval to refreshInterval. The command-line setting takes precedence over the file, and the binder converts 2m to a two-minute Duration."}, {"q": "A registered `@Validated` properties record declares `Duration delay` and `@Min(1) int workers`. A Bean Validation provider is present. Which statements explain the startup failures for the indicated values?", "pick": 2, "opts": ["`workers=0` fails during integer conversion.", "`delay=soon` fails during duration conversion.", "`workers=0` converts successfully and then fails constraint validation.", "`delay=soon` fails because Duration requires a minimum-value constraint."], "a": [1, 2], "why": "Type conversion parses text into the declared Java type. Constraint validation evaluates values that have been bound successfully."}, {"q": "An application starts with `--region=west`. A startup task needs the parsed values for the named option `region`. Which approach provides them directly?", "pick": 1, "opts": ["Implement `ApplicationRunner` and call `args.getOptionValues(\"region\")`.", "Implement `ApplicationRunner` and call `args.getNonOptionArgs()`.", "Implement `CommandLineRunner` and read `args[0]` as the parsed value.", "Implement `ApplicationRunner` and call `args.getOptionValues(\"--region=west\")`."], "a": [0], "why": "ApplicationRunner receives ApplicationArguments and looks up an option by name. CommandLineRunner receives the original strings, including the full option token."}, {"q": "An application has both an `ApplicationRunner` and a `CommandLineRunner`. Which statements describe their execution?", "pick": 2, "opts": ["Boot runs all ApplicationRunner beans before any CommandLineRunner bean.", "An exception escaping either runner can cause startup to fail.", "`@Order` or `Ordered` can control the relative order across both runner types.", "Boot publishes ApplicationReadyEvent before invoking either runner."], "a": [1, 2], "why": "Boot calls the ordered runners after the context has been refreshed. It publishes the ready event after they complete successfully."}, {"q": "A Jackson `JsonSerializer<CurrencyCode>` is annotated with `@JsonComponent` in a scanned package. Its serialize method writes the code as a lowercase JSON string. Which outcomes follow with Boot's default Jackson setup?", "pick": 1, "opts": ["All String properties in the response are converted to lowercase.", "The Java CurrencyCode object is modified during serialization merely by writing the string.", "The serializer is used only if every controller registers it manually.", "Boot registers the serializer with its ObjectMapper for values of type CurrencyCode."], "a": [3], "why": "Boot discovers the JSON component and registers its serializer. The serializer controls the JSON representation of CurrencyCode values."}, {"q": "A team packages a servlet application as an executable JAR with the Spring Boot build plugin. Which statements describe running it?", "pick": 2, "opts": ["The embedded server can run in the same JVM as the application.", "The application must first be deployed to an external servlet container.", "`java -jar app.jar --server.port=9090` sets the HTTP port for that launch.", "Changing the port always requires repackaging the JAR."], "a": [0, 2], "why": "The executable JAR contains the application and its dependencies, including the embedded server. The server port is external configuration."}, {"q": "A Spring MVC application uses `spring-boot-starter-web`. Which build change switches its embedded server from Tomcat to Jetty and keeps its MVC controllers working?", "pick": 1, "opts": ["Replace `spring-boot-starter-web` with `spring-boot-starter-jetty`.", "Keep the web starter, exclude `spring-boot-starter-tomcat` from it, and add `spring-boot-starter-jetty`.", "Keep the web starter, exclude `spring-webmvc` from it, and add `spring-boot-starter-jetty`.", "Replace the web starter with `spring-boot-starter-webflux` and use its default server."], "a": [1], "why": "The web starter supplies Spring MVC and brings in Tomcat. Excluding its Tomcat starter and adding the Jetty starter switches the server while retaining MVC."}, {"q": "The application class is in `com.example.catalog`. A `@RestController` in `com.example.api` has a valid mapping, but requests return 404. Which change makes the default component scan discover the controller?", "pick": 1, "opts": ["Move the application class to `com.example.catalog.main`.", "Move the controller to `com.example.api.catalog`.", "Add `@ConfigurationPropertiesScan` to the application class.", "Move the application class to `com.example`."], "a": [3], "why": "Both packages are descendants of `com.example`. Placing the application class there brings the controller into the component scan."}]};
+
 const chapterDefaults = c => Object.assign({labs:[],picture:flowHtml,play:()=>playFlow(0)}, c);
 Object.keys(CHAP).forEach(k => CHAP[k] = chapterDefaults(CHAP[k]));
 let cur = null, curId = null, pendingScroll = null;
@@ -2214,7 +2391,7 @@ function chapterHead(){
   return `<section class="band" style="padding-bottom:0"><div class="wrap">
    <div class="chead"><div class="badge">${cur.n}</div>
     <div><h1>${cur.t}</h1><p class="lede" style="margin:6px 0 0">${cur.lede}</p></div>
-    <div class="meta"><span><strong>${cur.theory.length}</strong>topics</span><span><strong>${cur.quiz.length}</strong>questions</span>${cur.labs.length?`<span><strong>${cur.labs.length}</strong>labs</span>`:''}<span><strong>${cur.hours}</strong>total</span></div>
+    <div class="meta"><span><strong>${cur.theory.length}</strong>topics</span><span><strong>${cur.quiz.length}${cur.quizB?' + '+cur.quizB.quiz.length:''}</strong>questions</span>${cur.labs.length?`<span><strong>${cur.labs.length}</strong>labs</span>`:''}<span><strong>${cur.hours}</strong>total</span></div>
    </div></div></section>`;
 }
 
@@ -2223,21 +2400,29 @@ function theory(){
    <div class="layout" style="margin-top:36px">
     <nav class="toc">${cur.theory.map(t=>`<a href="#${curId}" data-go="${t[0]}">${t[1]}</a>`).join('')}</nav>
     <div class="prose">${cur.scope?`<p class="scope">${cur.scope}</p>`:''}${cur.theory.map(t=>`<section id="t-${t[0]}"><h2>${t[1]}</h2>${t[2]}${t[3]?`<div class="deeper"><b>Go deeper in the reference docs</b><ul>${t[3].map(d=>`<li><a href="${d[1]}" target="_blank" rel="noopener">${esc(d[0])} ↗</a></li>`).join('')}</ul></div>`:''}</section>`).join('')}
-     <section><h2>Ready to check yourself?</h2><p>${cur.quiz.length} questions, each with an explanation once you answer.</p><a class="btn" href="#${curId}-quiz">Take the quiz</a></section>
+     <section><h2>Ready to check yourself?</h2><p>${cur.quizB ? `Two quizzes, each scored on its own: Variant A (${cur.quiz.length} questions) and Variant B (${cur.quizB.quiz.length} questions).` : `${cur.quiz.length} questions, each with an explanation once you answer.`}</p><div class="actions"><a class="btn" href="#${curId}-quiz">${cur.quizB?'Variant A':'Take the quiz'}</a>${cur.quizB?`<a class="btn ghost" href="#${curId}-quiz-b">Variant B</a>`:''}</div></section>
     </div></div></div></section>`;
 }
 
 /* quiz: answers per chapter, kept in this browser only */
-const answers = {}, orders = {};
-const loadAns = id => { if(answers[id]) return answers[id]; let a = {}; try { a = JSON.parse(localStorage.getItem('quiz-v2-' + id) || '{}'); } catch(e) {} return answers[id] = a; };
-const saveAns = () => { try { localStorage.setItem('quiz-v2-' + curId, JSON.stringify(answers[curId])); } catch(e) {} };
+/* two variants: 'a' = Variant A, course quiz (CHAP.x.quiz), 'b' = Variant B, second mentor's quiz (CHAP.x.quizB, built from quiz-b/*.md). Each keeps its own answers and score. */
+const answers = {}, orders = {}, sel = {};
+let qv = 'a';
+const QZ = () => qv === 'b' && cur.quizB ? cur.quizB.quiz : cur.quiz;
+const ak = (id = curId, v = qv) => v === 'b' ? id + ':b' : id;
+const storeKey = k => k.endsWith(':b') ? 'quiz-b-v1-' + k.slice(0, -2) : 'quiz-v2-' + k;
+const loadAns = k => { if(answers[k]) return answers[k]; let a = {}; try { a = JSON.parse(localStorage.getItem(storeKey(k)) || '{}'); } catch(e) {} return answers[k] = a; };
+const saveAns = () => { const k = ak(); try { localStorage.setItem(storeKey(k), JSON.stringify(answers[k])); } catch(e) {} };
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const PICK = ['', 'one', 'two', 'three'];
 const KIND = {'Predict':'Predict the outcome','Predict the outcome':'Predict the outcome','Spot the bug':'Spot the bug','Order':'Order the steps','Order the steps':'Order the steps','Concept':'Concept','Concept check':'Concept','Design':'Design decision','Testing trap':'Testing trap'};
-const kindOf = q => KIND[q.kind] || q.kind;
+const kindOf = q => q.pick ? 'Choose ' + PICK[q.pick] : (KIND[q.kind] || q.kind);
 let qFilter = 'All';
 const startOrder = n => [...Array(n).keys()].map(i => (i * 5 + 3) % n);
 
 function qHtml(q,i){
-  const A = loadAns(curId), a = A[i], key = curId + i;
+  const A = loadAns(ak()), a = A[i], key = curId + i;
+  if(q.pick) return qHtmlB(q, i, a);
   let body = '';
   if(q.code) body += pre(q.code);
   if(q.opts) body += `<div class="opts">${q.opts.map((o,j)=>`<button class="opt ${a!=null?(j===q.a?'ok':(j===a.v?'bad':'')):''}" data-q="${i}" data-v="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
@@ -2255,23 +2440,44 @@ function qHtml(q,i){
   const hide = qFilter !== 'All' && kindOf(q) !== qFilter;
   return `<div class="q" id="q${i}" ${hide?'hidden':''}><div class="kind">${i+1} of ${cur.quiz.length} · ${kindOf(q)}</div><h3>${esc(q.q)}</h3>${body}</div>`;
 }
+/* variant B questions: one or more correct options, one point only for the complete, correct selection */
+function qHtmlB(q, i, a){
+  const s = a ? a.v : (sel[ak() + i] || []), multi = q.pick > 1;
+  const cls = j => a ? (q.a.includes(j) ? 'ok' : (s.includes(j) ? 'bad' : '')) : (s.includes(j) ? 'sel' : '');
+  let body = `<div class="opts">${q.opts.map((o,j)=>`<button class="opt ${cls(j)}" data-${multi?'mq':'q'}="${i}" data-v="${j}" ${a?'disabled':''} ${multi&&!a?`aria-pressed="${s.includes(j)}"`:''}>${fmt(o)}${a&&s.includes(j)?' <span class="small" style="font-weight:700">· your pick</span>':''}</button>`).join('')}</div>`;
+  if(multi && !a) body += `<div class="actions" style="margin-top:10px"><button class="btn" data-mcheck="${i}" ${s.length===q.pick?'':'disabled'}>Check answer</button><span class="small">${s.length} of ${q.pick} selected</span></div>`;
+  if(a){
+    const sec = q.learn && cur.theory.find(t => t[0] === q.learn);
+    const learn = sec ? `<div class="learn"><a href="#${curId}" data-learn="${sec[0]}">Learn it here: ${esc(sec[1])}</a></div>` : '';
+    body += `<div class="explain"><b class="${a.ok?'ok':'bad'}">${a.ok?'Correct.':'Not quite.'}</b> ${fmt(q.why)}${learn}</div>`;
+  }
+  const hide = qFilter !== 'All' && kindOf(q) !== qFilter;
+  return `<div class="q" id="q${i}" ${hide?'hidden':''}><div class="kind">${i+1} of ${QZ().length} · ${kindOf(q)}</div><h3>${fmt(q.q)}</h3>${body}</div>`;
+}
 function scoreHtml(){
-  const A = loadAns(curId), done = Object.keys(A).length, ok = Object.values(A).filter(a=>a.ok).length;
-  return `<div><div class="score">${cur.quiz.map((_,i)=>`<i class="${A[i]?(A[i].ok?'ok':'bad'):''}"></i>`).join('')}</div><p class="small" style="margin:6px 0 0">${done ? `${ok} of ${done} correct so far` : 'Answer each question to see the explanation.'}</p></div>`;
+  const A = loadAns(ak()), done = Object.keys(A).length, ok = Object.values(A).filter(a=>a.ok).length;
+  return `<div><div class="score">${QZ().map((_,i)=>`<i class="${A[i]?(A[i].ok?'ok':'bad'):''}"></i>`).join('')}</div><p class="small" style="margin:6px 0 0">${done ? `${ok} of ${done} correct so far` : 'Answer each question to see the explanation.'}</p></div>`;
 }
 function chipsHtml(){
-  const kinds = ['All', ...new Set(cur.quiz.map(kindOf))];
-  return kinds.map(k => `<button data-kind="${k}" aria-pressed="${k===qFilter}">${k} <span class="small" style="color:inherit;opacity:.75">${k==='All'?cur.quiz.length:cur.quiz.filter(q=>kindOf(q)===k).length}</span></button>`).join('');
+  const Q = QZ(), kinds = ['All', ...new Set(Q.map(kindOf))];
+  return kinds.map(k => `<button data-kind="${k}" aria-pressed="${k===qFilter}">${k} <span class="small" style="color:inherit;opacity:.75">${k==='All'?Q.length:Q.filter(q=>kindOf(q)===k).length}</span></button>`).join('');
+}
+function variantTally(v){ const A = loadAns(ak(curId, v)), n = (v === 'b' ? cur.quizB.quiz : cur.quiz).length, done = Object.keys(A).length, ok = Object.values(A).filter(a=>a.ok).length; return done ? `${ok} of ${n} correct · ${done} answered` : `${n} questions · not started`; }
+function variantsHtml(){
+  if(!cur.quizB) return '';
+  return `<nav class="variants" aria-label="Quiz variant"><a href="#${curId}-quiz" ${qv==='a'?'aria-current="page"':''}><b>Variant A</b><span class="small">${variantTally('a')}</span></a><a href="#${curId}-quiz-b" ${qv==='b'?'aria-current="page"':''}><b>Variant B</b><span class="small">${variantTally('b')}</span></a></nav>`;
 }
 function quiz(){
-  return chapterHead() + `<section class="band"><div class="wrap">
-   <div class="qhead"><div><h2>Check your mental model</h2><p class="small" style="margin:0">Behaviour, concepts and design decisions. Every answer links to where it is taught. Your answers stay in this browser only.</p></div><div id="score">${scoreHtml()}</div></div>
+  const intro = qv === 'b' ? `${esc(cur.quizB.intro)} Your answers stay in this browser only.` : 'Behaviour, concepts and design decisions. Every answer links to where it is taught. Your answers stay in this browser only.';
+  const reset = `<button class="btn ghost" data-reset="1">Reset ${cur.quizB ? 'Variant ' + qv.toUpperCase() : 'quiz'}</button>`;
+  return chapterHead() + `<section class="band"><div class="wrap">${variantsHtml()}
+   <div class="qhead"><div><h2>Check your mental model</h2><p class="small" style="margin:0;max-width:75ch">${intro}</p></div><div class="qtools"><div id="score">${scoreHtml()}</div>${reset}</div></div>
    <div class="chips" id="chips">${chipsHtml()}</div>
-   <div id="qs">${cur.quiz.map(qHtml).join('')}</div>
-   <div class="actions" style="margin-top:22px">${cur.labs.length?`<a class="btn" href="#${curId}-labs">Go to the labs</a>`:''}<button class="btn ghost" id="reset">Reset quiz</button></div>
+   <div id="qs">${QZ().map(qHtml).join('')}</div>
+   <div class="actions" style="margin-top:22px">${cur.labs.length?`<a class="btn" href="#${curId}-labs">Go to the labs</a>`:''}${reset}</div>
   </div></section>`;
 }
-function rerenderQ(i){ document.getElementById('q'+i).outerHTML = qHtml(cur.quiz[i],i); document.getElementById('score').innerHTML = scoreHtml(); }
+function rerenderQ(i){ document.getElementById('q'+i).outerHTML = qHtml(QZ()[i],i); document.getElementById('score').innerHTML = scoreHtml(); }
 
 function labs(){
   return chapterHead() + `<section class="band"><div class="wrap">
@@ -2290,15 +2496,30 @@ function labs(){
   </div></section>`;
 }
 
+/* sidebar: every chapter; the open one shows its pages and, on the theory page, its sections */
+function sideHtml(id, tab){
+  const pages = c => [['theory','Theory',''],['quiz', c.quizB ? 'Quiz · Variant A' : 'Quiz','-quiz'],...(c.quizB?[['quiz-b','Quiz · Variant B','-quiz-b']]:[]),...(c.labs.length?[['labs','Labs','-labs']]:[])];
+  const curTab = tab === 'quiz' && qv === 'b' ? 'quiz-b' : tab;
+  return `<span class="lbl">Course</span><a href="#course" ${!id?'aria-current="page"':''}>Overview</a><hr><span class="lbl">Chapters</span>` + CH.map(c => {
+    const ch = CHAP[c.id], open = c.id === id;
+    let h = `<a href="#${c.id}" class="${open?'on':''}"><span class="n">${c.n}</span><span>${esc(c.t)}</span></a>`;
+    if(open && ch) h += `<div class="sub">${pages(ch).map(([k,l,suf]) => `<a href="#${c.id}${suf}" ${k===curTab?'aria-current="page"':''}>${l}</a>${k==='theory'&&curTab==='theory'?`<div class="secs">${ch.theory.map(t=>`<a href="#${c.id}" data-go="${t[0]}">${t[1]}</a>`).join('')}</div>`:''}`).join('')}</div>`;
+    return h;
+  }).join('');
+}
+const setNav = open => { document.body.classList.toggle('nav-open', open); document.getElementById('menu').setAttribute('aria-expanded', open); };
+
 /* router */
 function render(){
   const h = (location.hash || '#course').slice(1);
   const app = document.getElementById('app'), tabs = document.getElementById('tabs'), crumbs = document.getElementById('crumbs');
-  const m = h.match(/^([a-z]+)(?:-(quiz|labs))?$/), id = m && CHAP[m[1]] ? m[1] : null;
+  const m = h.match(/^([a-z]+)(?:-(quiz-b|quiz|labs))?$/), id = m && CHAP[m[1]] ? m[1] : null;
   let tab = null;
   if(id){
     if(curId !== id) qFilter = 'All';
     cur = CHAP[id]; curId = id; tab = m[2] || 'theory';
+    const v = tab === 'quiz-b' && cur.quizB ? 'b' : 'a'; if(v !== qv) qFilter = 'All'; qv = v;
+    if(tab === 'quiz-b') tab = 'quiz';
     app.innerHTML = tab === 'quiz' ? quiz() : tab === 'labs' ? labs() : theory();
     crumbs.textContent = `Chapter ${cur.n} · ${cur.t}`;
     tabs.innerHTML = [['theory','Theory',''],['quiz','Quiz','-quiz'],['labs','Labs','-labs']].filter(x => x[0] !== 'labs' || cur.labs.length).map(([k,l,suf])=>`<a href="#${id}${suf}" ${k===tab?'aria-current="page"':''}>${l}</a>`).join('');
@@ -2307,26 +2528,32 @@ function render(){
     app.innerHTML = c ? soon(c) : home(); crumbs.textContent = c ? `Chapter ${c.n} · ${c.t}` : '';
     tabs.innerHTML = '';
   }
+  document.getElementById('side').innerHTML = sideHtml(id, tab); setNav(false);
   window.scrollTo(0,0);
   if(tab === 'theory'){ cur.play(); if(pendingScroll){ const el = document.getElementById('t-' + pendingScroll); pendingScroll = null; if(el) setTimeout(() => el.scrollIntoView(), 50); } }
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if(!t) return;
-  if(t.dataset.go){ e.preventDefault(); document.getElementById('t-' + t.dataset.go).scrollIntoView({behavior:'smooth'}); return; }
+  if(t.id === 'menu'){ setNav(!document.body.classList.contains('nav-open')); return; }
+  if(t.dataset.go){ e.preventDefault(); setNav(false); const el = document.getElementById('t-' + t.dataset.go); if(el) el.scrollIntoView({behavior:'smooth'}); return; }
   if(t.dataset.s){ playRoute(t.dataset.s); return; }
   if(t.dataset.learn){ e.preventDefault(); pendingScroll = t.dataset.learn; if(location.hash === '#' + curId) render(); else location.hash = curId; return; }
-  if(t.dataset.kind){ qFilter = t.dataset.kind; document.getElementById('chips').innerHTML = chipsHtml(); cur.quiz.forEach((q,i) => { document.getElementById('q'+i).hidden = qFilter !== 'All' && kindOf(q) !== qFilter; }); return; }
+  if(t.dataset.kind){ qFilter = t.dataset.kind; document.getElementById('chips').innerHTML = chipsHtml(); QZ().forEach((q,i) => { document.getElementById('q'+i).hidden = qFilter !== 'All' && kindOf(q) !== qFilter; }); return; }
   if(t.dataset.lc != null){ playFlow(+t.dataset.lc); return; }
-  const A = curId ? loadAns(curId) : null;
-  if(t.dataset.q != null && t.dataset.v != null){ const i = +t.dataset.q, v = +t.dataset.v; A[i] = {v, ok: v === cur.quiz[i].a}; saveAns(); rerenderQ(i); return; }
+  const A = curId ? loadAns(ak()) : null;
+  if(t.dataset.q != null && t.dataset.v != null){ const i = +t.dataset.q, v = +t.dataset.v, q = QZ()[i]; A[i] = q.pick ? {v:[v], ok: q.a.length === 1 && q.a[0] === v} : {v, ok: v === q.a}; saveAns(); rerenderQ(i); return; }
+  if(t.dataset.mq != null){ const i = +t.dataset.mq, v = +t.dataset.v, k = ak() + i, s = (sel[k] || []).slice(), at = s.indexOf(v); if(at >= 0) s.splice(at, 1); else if(s.length < QZ()[i].pick) s.push(v); sel[k] = s.sort((x,y)=>x-y); rerenderQ(i); return; }
+  if(t.dataset.mcheck != null){ const i = +t.dataset.mcheck, q = QZ()[i], s = sel[ak() + i] || []; if(s.length !== q.pick) return; A[i] = {v: s, ok: s.length === q.a.length && s.every(x => q.a.includes(x))}; delete sel[ak() + i]; saveAns(); rerenderQ(i); return; }
   if(t.dataset.up != null || t.dataset.down != null){
     const i = +(t.dataset.up ?? t.dataset.down), key = curId + i, pos = +t.dataset.pos, ord = orders[key].slice(), to = t.dataset.up != null ? pos-1 : pos+1;
     if(to < 0 || to >= ord.length) return; [ord[pos], ord[to]] = [ord[to], ord[pos]]; orders[key] = ord; rerenderQ(i); return;
   }
   if(t.dataset.check != null){ const i = +t.dataset.check, ord = orders[curId + i]; A[i] = {v: ord, ok: ord.every((k,p)=>k===p)}; saveAns(); rerenderQ(i); return; }
-  if(t.id === 'reset'){ answers[curId] = {}; Object.keys(orders).filter(k => k.startsWith(curId)).forEach(k => delete orders[k]); saveAns(); render(); }
+  if(t.dataset.reset){ answers[ak()] = {}; if(qv === 'a') Object.keys(orders).filter(k => k.startsWith(curId)).forEach(k => delete orders[k]); Object.keys(sel).filter(k => k.startsWith(ak())).forEach(k => delete sel[k]); qFilter = 'All'; saveAns(); render(); }
 });
 addEventListener('hashchange', render);
+document.getElementById('scrim').addEventListener('click', () => setNav(false));
+addEventListener('keydown', e => { if(e.key === 'Escape') setNav(false); });
 render();
 }
 </script>
